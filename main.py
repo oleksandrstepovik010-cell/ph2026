@@ -1,27 +1,41 @@
-print(111)
-def main():
-    while True:
-        print("""viberite:
-            \n1. dobav contact 
-            \n 2 naidi contact
-            \n3 udalit contact
-            \n4 obnovit contact
-            \n5 proscomtert contact
-            \n6 vijti
-            """)
-        choice = input("vedite cislo: ")
-        if choice == "1":
-            print("tut budet funkce dobovlenia contakta")
-        elif choice:
-            print("tut budet funkce dobovlenia contakta")
-        elif choice == "6":
-            break
-        else:
-            print("nepravilnoe cislo")
+class Device:
+    def power_on(self):
+        print("POwer On!")
+
+
+class Phone(Device):
+    model = "" 
+
+    def call(self):
+        print(f"{self.model} calling!!!")
+    
+    
+    def power_on(self):
+        super().power_on()
+        print("Srarting IOS")
 
 
 
+    
+
+
+class Notebook(Device):
+    def work(self):
+        print("Workimg!")
+
+    def power_on(self):
+        super().power_on()
+        print("Starting Bios")
 
 
 
-main()
+phone1 = Phone()
+
+phone1.model = "Iphone 18 pro 1Tb"
+phone1.power_on()
+phone1.call()
+
+
+notebook1 = Notebook()
+notebook1.power_on()
+notebook1.work()
